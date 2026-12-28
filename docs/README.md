@@ -3,6 +3,7 @@
 Pong in 3D, written in Arduino and Processing
 and one of
 [Richèl Bilderbeek's games](https://richelbilderbeek.github.io/games).
+Play it [in your browser](play.md) or at [itch.io](https://richelbilderbeek.itch.io/pong3d).
 
 * Arduino coding: Richel Bilderbeek
 * Processing coding: Richel Bilderbeek
