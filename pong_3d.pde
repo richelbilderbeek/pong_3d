@@ -4,12 +4,10 @@ import ddf.minim.*;
 AudioPlayer player;
 Minim minim;//audio context
 
-//import processing.sound.*;
-//SoundFile file;
+// Arena is 1000 x 500
+// Center of the arena is (0, 0)
 
-// Arena is 500 x 500 x 500
-// Center of the arena is (0, 0, 0)
-//final float speed_z = 0.0;
+// The speed at which the arena rotates
 final float speed_z = 0.001;
 
 final float player1_r = 50;
@@ -36,26 +34,29 @@ int score1 = 0;
 int score2 = 0;
 
 Ball player_1 = new Ball(
-  new PVector(player1_x, player1_y), 
-  new PVector(0.0, 0.0), 
+  new PVector(player1_x, player1_y),
+  new PVector(0.0, 0.0),
   player1_r);
 
 Ball player_2 = new Ball(
-  new PVector(player2_x, player2_y), 
-  new PVector(0.0, 0.0), 
+  new PVector(player2_x, player2_y),
+  new PVector(0.0, 0.0),
   player2_r);
 
 Ball bal = new Ball(
-  new PVector(bal_x, bal_y), 
-  new PVector(bal_dx, bal_dy), 
+  new PVector(bal_x, bal_y),
+  new PVector(bal_dx, bal_dy),
   bal_r);
 
 Serial serial_port;
 
-
-
-/// standalone means without Arduino
+/// standalone means without Arduino.
+/// Set this to false when using the machine
 final boolean standalone = true;
+
+/// The Arduino repeatedly sends three bytes: a zero, the place of player 1
+/// and the place of player 2. This is the number of the next byte
+int byte_index = 0;
 
 void setup()
 {
@@ -68,22 +69,20 @@ void setup()
 
   minim = new Minim(this);
   player = minim.loadFile("EddiesTwister.mp3");
-  player.play();
+  play_music(player);
+}
+
+//There is no music when the computer has no sound
+void play_music(AudioPlayer music)
+{
+  if (music != null) music.play();
 }
 
 void draw()
 {
   if (!standalone)
   {
-    while (serial_port.available() > 0) 
-    {
-      final int spacer_value = serial_port.read();
-      if (spacer_value != 0) continue; 
-      if (serial_port.available() == 0) break;
-      player_1.set_y(map(serial_port.read(), 1, 255, miny, maxy));
-      if (serial_port.available() == 0) break;
-      player_2.set_y(map(serial_port.read(), 1, 255, miny, maxy));
-    }
+    while (serial_port.available() > 0) process_byte(serial_port.read());
   }
   background(0);
   noStroke();
@@ -91,7 +90,7 @@ void draw()
   directionalLight(0, 255, 0, 0, -cos(hoek_z * 7.0), -sin(hoek_z * 7.0));
   directionalLight(0, 0, 255, -sin(hoek_z * 3.0), 0, -cos(hoek_z * 3.0));
 
-  translate(width / 2, height / 2);
+  translate(width / 2, height / 2, get_arena_z());
   rotateX(hoek_z * 0.2);
   rotateY(hoek_z * 0.3);
   rotateZ(hoek_z);
@@ -116,6 +115,33 @@ void draw()
   text(score2,  text_size, text_size / 2);
 
   hoek_z += speed_z;
+}
+
+/// Process a byte that is sent by the Arduino
+void process_byte(int value)
+{
+  if (value == 0)
+  {
+    byte_index = 1;
+    return;
+  }
+  if (byte_index == 1) player_1.set_y(map(value, 1, 255, miny, maxy));
+  if (byte_index == 2) player_2.set_y(map(value, 1, 255, miny, maxy));
+  ++byte_index;
+}
+
+/// How far the arena is moved away from the camera,
+/// so that it always fits on the screen when it rotates
+float get_arena_z()
+{
+  // The arena fits in a sphere with this radius: half its diagonal, plus a ball and a margin
+  final float r = (sqrt(sq(maxx - minx) + sq(maxy - miny)) / 2.0) + 80.0;
+  // The angles that the default camera can see
+  final float half_angle_y = PI / 6.0;
+  final float half_angle_x = atan(tan(half_angle_y) * width / height);
+  final float distance = r / sin(min(half_angle_x, half_angle_y));
+  final float camera_z = (height / 2.0) / tan(half_angle_y);
+  return camera_z - distance;
 }
 
 void draw_surrounding()
@@ -155,29 +181,24 @@ void draw_surrounding()
   }
 }
 
-float get_distance(float dx, float dy)
-{
-  return sqrt((dx * dx) + (dy * dy));
-}
-
 void keyPressed() {
 
-  if (key == CODED) 
+  if (key == CODED)
   {
-    if (keyCode == UP) 
+    if (keyCode == UP)
     {
       player_2.change_dy(-1);
-    } 
-    if (keyCode == DOWN) 
+    }
+    if (keyCode == DOWN)
     {
       player_2.change_dy(1);
     }
   }
-  if (key == 'w') 
+  if (key == 'w' || key == 'W')
   {
     player_1.change_dy(-1);
   }
-  if (key == 's') 
+  if (key == 's' || key == 'S')
   {
     player_1.change_dy( 1);
   }
@@ -185,29 +206,25 @@ void keyPressed() {
 
 
 // Use Ball from https://processing.org/examples/circlecollision.html
-class Ball 
+class Ball
 {
   PVector m_position;
   PVector m_velocity;
   float m_radius;
 
-  Ball(PVector position, PVector velocity, float radius) 
+  Ball(PVector position, PVector velocity, float radius)
   {
     m_position = position;
     m_velocity = velocity;
     m_radius = radius;
   }
 
-  final float get_radius() { 
+  final float get_radius()
+  {
     return m_radius;
   }
 
-  void set_velocity_to_zero()
-  {
-    m_velocity.x = 0.0; 
-    m_velocity.y = 0.0;
-  }
-  void set_y(float y) 
+  void set_y(float y)
   {
     m_position.y = y;
   }
@@ -215,31 +232,31 @@ class Ball
   {
     m_velocity.y += change;
   }
-  void move() 
+  void move()
   {
     m_position.add(m_velocity);
 
-    if (m_position.x > maxx - m_radius) 
+    if (m_position.x > maxx - m_radius)
     {
       m_velocity.x = -abs(m_velocity.x);
       ++score1;
-    } 
-    else if (m_position.x < minx + m_radius) 
+    }
+    else if (m_position.x < minx + m_radius)
     {
       m_velocity.x = abs(m_velocity.x);
       ++score2;
-    } 
-    else if (m_position.y > maxy - m_radius) 
+    }
+    else if (m_position.y > maxy - m_radius)
     {
       m_velocity.y = -abs(m_velocity.y);
-    } 
-    else if (m_position.y < miny + m_radius) 
+    }
+    else if (m_position.y < miny + m_radius)
     {
       m_velocity.y = abs(m_velocity.y);
     }
   }
 
-  void check_collision(final Ball other) 
+  void check_collision(final Ball other)
   {
 
     // Get distances between the balls components
@@ -257,7 +274,7 @@ class Ball
     final float distanceCorrection = (minDistance-distanceVectMag)/2.0;
     final PVector d = distanceVect.copy();
     final PVector correctionVector = d.normalize().mult(distanceCorrection);
-    
+
     //RJCB: I don't think I need this
     //other.m_position.add(correctionVector);
     m_position.sub(correctionVector);
@@ -268,14 +285,14 @@ class Ball
     final float sine = sin(theta);
     final float cosine = cos(theta);
 
-    /* bTemp will hold rotated ball positions. You 
+    /* bTemp will hold rotated ball positions. You
      just need to worry about bTemp[1] position*/
     PVector[] bTemp = {
       new PVector(), new PVector()
     };
 
     /* this ball's position is relative to the other
-     so you can use the vector between them (bVect) as the 
+     so you can use the vector between them (bVect) as the
      reference point in the rotation expressions.
      bTemp[0].position.x and bTemp[0].position.y will initialize
      automatically to 0.0, which is what you want
@@ -290,17 +307,17 @@ class Ball
 
     vTemp[0].x  = cosine * m_velocity.x + sine * m_velocity.y;
     vTemp[0].y  = cosine * m_velocity.y - sine * m_velocity.x;
-    
-    //Instead of using the player's velocity, use the opposite velocity of the ball 
+
+    //Instead of using the player's velocity, use the opposite velocity of the ball
     //vTemp[1].x  = cosine * other.m_velocity.x + sine * other.m_velocity.y;
     //vTemp[1].y  = cosine * other.m_velocity.y - sine * other.m_velocity.x;
     vTemp[1].x  = cosine * -m_velocity.x + sine * -m_velocity.y;
     vTemp[1].y  = cosine * -m_velocity.y - sine * -m_velocity.x;
 
     /* Now that velocities are rotated, you can use 1D
-     conservation of momentum equations to calculate 
+     conservation of momentum equations to calculate
      the final velocity along the x-axis. */
-    PVector[] vFinal = {  
+    PVector[] vFinal = {
       new PVector(), new PVector()
     };
 
@@ -324,10 +341,10 @@ class Ball
     bTemp[1].x += vFinal[1].x;
 
     /* Rotate ball positions and velocities back
-     Reverse signs in trig expressions to rotate 
+     Reverse signs in trig expressions to rotate
      in the opposite direction */
     // rotate balls
-    PVector[] bFinal = { 
+    PVector[] bFinal = {
       new PVector(), new PVector()
     };
 
@@ -346,14 +363,14 @@ class Ball
     // update velocities
     m_velocity.x = cosine * vFinal[0].x - sine * vFinal[0].y;
     m_velocity.y = cosine * vFinal[0].y + sine * vFinal[0].x;
-    
+
     //Nope, other players do not move
     //other.m_velocity.x = cosine * vFinal[1].x - sine * vFinal[1].y;
     //other.m_velocity.y = cosine * vFinal[1].y + sine * vFinal[1].x;
 
   }
 
-  void display() 
+  void display()
   {
     translate(m_position.x, m_position.y);
     sphere(m_radius);

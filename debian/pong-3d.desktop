@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Pong 3D
+GenericName=Pong in 3D
+Comment=Pong in a rotating arena, for two players
+Exec=/usr/games/pong_3d
+Icon=pong-3d
+Terminal=false
+Categories=Game;ArcadeGame;
+Keywords=pong;ball;3D;two players;

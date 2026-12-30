@@ -1,0 +1,2 @@
+# The library JLayer is distributed with its own source code
+pong-3d: jar-contains-source *

@@ -1,0 +1,67 @@
+/* The theme of the website matches the theme of the game:
+   its ball and its red, green and blue lights on black */
+
+:root {
+  --md-primary-fg-color: #000;
+  --md-primary-fg-color--light: #333;
+  --md-primary-fg-color--dark: #000;
+  --md-primary-bg-color: #fff;
+  --md-primary-bg-color--light: #ffffffb3;
+  --md-accent-fg-color: #0000ff;
+}
+
+.md-footer,
+.md-footer-meta {
+  background: #000;
+}
+
+/* The three lights of the game */
+.md-header {
+  border-bottom: 0.15rem solid;
+  border-image: linear-gradient(to right, #ff0000, #00ff00, #0000ff) 1;
+}
+
+/* The title is the arena, with a player at each side */
+.md-typeset h1 {
+  background:
+    url("../ball.svg") left 0.4rem center / 2.2rem 2.2rem no-repeat,
+    url("../ball.svg") right 0.4rem center / 2.2rem 2.2rem no-repeat,
+    #000;
+  border: 0.25rem solid;
+  border-image: linear-gradient(to bottom right, #6e0060, #0040ff, #004020) 1;
+  color: #fff;
+  font-weight: bold;
+  padding: 0.9rem 3rem;
+  text-align: center;
+}
+
+.md-typeset h2 {
+  border-bottom: 0.15rem solid;
+  border-image: linear-gradient(to right, #ff0000, #00ff00, #0000ff) 1;
+}
+
+.md-content__inner.md-typeset a:not(.headerlink):not(.md-content__button) {
+  color: #0000d0;
+}
+
+.md-nav__item .md-nav__link--active {
+  color: #c00000;
+  font-weight: 700;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(3n + 1)::marker {
+  color: #f00;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(3n + 2)::marker {
+  color: #0a0;
+}
+
+.md-typeset ul:not([class]) > li:nth-child(3n)::marker {
+  color: #00f;
+}
+
+.md-typeset table:not([class]) th {
+  background-color: #000;
+  color: #fff;
+}

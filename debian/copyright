@@ -1,0 +1,103 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: Pong 3D
+Source: https://github.com/richelbilderbeek/pong_3d
+
+Files: *
+Copyright: 2017-2026 Richèl Bilderbeek
+License: GPL-3+
+
+Files: build/core.jar
+Copyright: 2012-2023 The Processing Foundation
+ 2004-2012 Ben Fry and Casey Reas
+ 2001-2004 Massachusetts Institute of Technology
+License: LGPL-2.1
+Comment: From Processing 4.3, https://github.com/processing/processing4
+
+Files: data/EddiesTwister.mp3
+Copyright: 1927 Eddie Lang
+License: public-domain
+ This recording is in the public domain,
+ see http://openmusicarchive.org/audio/Eddies_Twister.mp3
+
+Files: minim/*
+Copyright: 2007-2023 Damien Di Fede and Anderson Mills
+License: LGPL-3
+Comment: From https://github.com/ddf/Minim
+
+Files: minim/library/jl1.0.1.jar minim/library/mp3spi1.9.5.jar minim/library/tritonus_aos.jar minim/library/tritonus_share.jar
+Copyright: 1999-2010 JavaZOOM, Matthias Pfisterer and Florian Bomers
+License: LGPL-2+
+Comment: These libraries are part of Minim: JLayer, MP3SPI and Tritonus
+
+Files: processing-4.3/core/library/*
+Copyright: 2003-2010 Sun Microsystems, Inc.
+ 2010-2023 JogAmp Community
+License: BSD-2-clause
+Comment: The libraries JOGL and GlueGen for 3D graphics, from https://jogamp.org
+
+Files: processing-4.3/modes/java/libraries/serial/library/*
+Copyright: 2004-2023 The Processing Foundation
+ 2010-2022 Alexey Sokolov and the makers of jSSC
+License: LGPL-3
+Comment: To use the machine with an Arduino
+
+License: GPL-3+
+ This program is free software: you can redistribute it and/or modify
+ it under the terms of the GNU General Public License as published by
+ the Free Software Foundation, either version 3 of the License, or
+ (at your option) any later version.
+ .
+ This program is distributed in the hope that it will be useful,
+ but WITHOUT ANY WARRANTY; without even the implied warranty of
+ MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the
+ GNU General Public License for more details.
+ .
+ On Debian systems, the full text of the GNU General Public
+ License version 3 can be found in the file
+ `/usr/share/common-licenses/GPL-3'.
+
+License: LGPL-2.1
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License version 2.1,
+ as published by the Free Software Foundation.
+ .
+ On Debian systems, the full text of the GNU Lesser General Public
+ License version 2.1 can be found in the file
+ `/usr/share/common-licenses/LGPL-2.1'.
+
+License: LGPL-3
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Lesser General Public License version 3,
+ as published by the Free Software Foundation.
+ .
+ On Debian systems, the full text of the GNU Lesser General Public
+ License version 3 can be found in the file
+ `/usr/share/common-licenses/LGPL-3'.
+
+License: LGPL-2+
+ This library is free software; you can redistribute it and/or modify it
+ under the terms of the GNU Library General Public License as published by
+ the Free Software Foundation; either version 2 of the License, or
+ (at your option) any later version.
+ .
+ On Debian systems, the full text of the GNU Library General Public
+ License version 2 can be found in the file
+ `/usr/share/common-licenses/LGPL-2'.
+
+License: BSD-2-clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the following conditions are met:
+ .
+ 1. Redistributions of source code must retain the above copyright notice,
+ this list of conditions and the following disclaimer.
+ .
+ 2. Redistributions in binary form must reproduce the above copyright notice,
+ this list of conditions and the following disclaimer in the documentation
+ and/or other materials provided with the distribution.
+ .
+ THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS "AS IS" AND ANY EXPRESS
+ OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES
+ OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO
+ EVENT SHALL THE COPYRIGHT HOLDERS BE LIABLE FOR ANY DIRECT, INDIRECT,
+ INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES ARISING IN ANY WAY
+ OUT OF THE USE OF THIS SOFTWARE.

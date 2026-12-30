@@ -5,6 +5,23 @@ application.linux64
 application.windows32
 application.windows64
 application.macosx
-site/
 wordlist.dic
 itch_build
+
+# Created by download_processing.sh, download_minim.sh, build.sh and test.sh
+/processing-4.3
+/processing.tgz
+/minim/
+/build/
+
+# Generated when building the website
+/docs/pong_3d.deb
+/docs/pong_3d_windows.zip
+/site/
+
+# Generated when building the Debian package
+/debian/.debhelper/
+/debian/pong-3d/
+/debian/debhelper-build-stamp
+/debian/files
+/debian/*.substvars

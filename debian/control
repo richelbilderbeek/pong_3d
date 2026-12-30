@@ -1,0 +1,17 @@
+Source: pong-3d
+Section: games
+Priority: optional
+Maintainer: Richèl Bilderbeek <richel@richelbilderbeek.nl>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.6.2
+Homepage: https://richelbilderbeek.github.io/pong_3d/
+Vcs-Git: https://github.com/richelbilderbeek/pong_3d.git
+Vcs-Browser: https://github.com/richelbilderbeek/pong_3d
+Rules-Requires-Root: no
+
+Package: pong-3d
+Architecture: amd64
+Depends: ${misc:Depends}, ${shlibs:Depends}, libgl1, default-jre (>= 2:1.17), fonts-dejavu-core
+Description: Pong in 3D for two players
+ Get the ball past the other player,
+ in an arena that slowly rotates in 3D.

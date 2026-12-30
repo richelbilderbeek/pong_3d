@@ -81,3 +81,14 @@ Okeh
 openmusicarchive
 Devlog
 devlog
+GPL
+GoatCounter
+Zensical
+codecov
+js
+richelbilderbeek
+Lang
+Mesa
+Arduino
+Carmen
+Eddie's

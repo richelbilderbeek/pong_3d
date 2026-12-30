@@ -1,0 +1,14 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@
+
+# './build.sh' has built the game already
+override_dh_auto_clean override_dh_auto_configure override_dh_auto_build override_dh_auto_test:
+
+override_dh_auto_install:
+	install -D debian/pong_3d.sh debian/pong-3d/usr/games/pong_3d
+	install -D -m 644 --target-directory=debian/pong-3d/usr/share/pong-3d build/*.jar
+	install -D -m 644 --target-directory=debian/pong-3d/usr/lib/pong-3d build/lib/*.so
+	install -D -m 644 debian/pong-3d.desktop debian/pong-3d/usr/share/applications/pong-3d.desktop
+	install -D -m 644 docs/ball.svg debian/pong-3d/usr/share/icons/hicolor/scalable/apps/pong-3d.svg
