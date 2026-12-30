@@ -74,7 +74,7 @@ and build the game.
 
 ## Music
 
-From [openmusicarchive.org](http://openmusicarchive.org/audio/Eddies_Twister.mp3):
+From [openmusicarchive.org](https://www.openmusicarchive.org/browse_tag.php?tag=Eddie%20Lang):
 
 - Eddie Lang
 - Eddie's Twister

@@ -6,6 +6,7 @@
   <style>
     html, body { margin: 0; padding: 0; background: #000; overflow: hidden; }
     canvas { display: block; outline: none; }
+    p { color: #fff; font-family: sans-serif; padding: 1rem; }
   </style>
   <!-- Processing.js 1.6.5, MIT license, https://github.com/processing-js/processing-js -->
   <script src="processing.min.js"></script>
@@ -45,6 +46,12 @@
     });
 
     var canvas = document.getElementById("game");
+    // The canvas of the game can only be used for one thing: test another one
+    if (!document.createElement("canvas").getContext("webgl")) {
+      var message = document.createElement("p");
+      message.textContent = "This game is in 3D: it needs a browser that can use WebGL.";
+      document.body.prepend(message);
+    }
     fetch("pong_3d.pde")
       .then(function (r) {
         if (!r.ok) throw new Error("Cannot load pong_3d.pde: " + r.status);
